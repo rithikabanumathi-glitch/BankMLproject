@@ -1,0 +1,153 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — BankML Pro{% endblock %}
+{% block head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <div class="page-header-inner">
+      <div>
+        <h1 class="page-title">Model Dashboard</h1>
+        <p class="page-sub">Random Forest — Bank Marketing Dataset Analytics</p>
+      </div>
+      <div class="header-actions">
+        <div class="live-badge">
+          <span class="pulse"></span> Live Model
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container dashboard-content">
+
+  <!-- KPI CARDS -->
+  <div class="kpi-grid" id="kpi-grid">
+    <div class="kpi-card kpi-blue">
+      <div class="kpi-icon">🎯</div>
+      <div class="kpi-body">
+        <div class="kpi-value" id="kpi-accuracy">—</div>
+        <div class="kpi-label">Accuracy</div>
+      </div>
+      <div class="kpi-trend up">↑ 2.1%</div>
+    </div>
+    <div class="kpi-card kpi-violet">
+      <div class="kpi-icon">🔬</div>
+      <div class="kpi-body">
+        <div class="kpi-value" id="kpi-precision">—</div>
+        <div class="kpi-label">Precision</div>
+      </div>
+      <div class="kpi-trend up">↑ 1.4%</div>
+    </div>
+    <div class="kpi-card kpi-emerald">
+      <div class="kpi-icon">📡</div>
+      <div class="kpi-body">
+        <div class="kpi-value" id="kpi-recall">—</div>
+        <div class="kpi-label">Recall</div>
+      </div>
+      <div class="kpi-trend up">↑ 0.8%</div>
+    </div>
+    <div class="kpi-card kpi-amber">
+      <div class="kpi-icon">⚡</div>
+      <div class="kpi-body">
+        <div class="kpi-value" id="kpi-f1">—</div>
+        <div class="kpi-label">F1 Score</div>
+      </div>
+      <div class="kpi-trend up">↑ 1.2%</div>
+    </div>
+  </div>
+
+  <!-- CHART ROW 1 -->
+  <div class="chart-row">
+    <div class="chart-card chart-card--wide">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Feature Importance</h3>
+          <p class="chart-sub">Top predictors for term deposit subscription</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <canvas id="featureChart" height="200"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Confusion Matrix</h3>
+          <p class="chart-sub">Prediction vs. actual outcomes</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <div class="confusion-grid" id="confusion-matrix">
+          <div class="cm-label"></div>
+          <div class="cm-label cm-header">Pred: No</div>
+          <div class="cm-label cm-header">Pred: Yes</div>
+          <div class="cm-label cm-rowhead">Actual: No</div>
+          <div class="cm-cell cm-tp" id="cm-00">—</div>
+          <div class="cm-cell cm-fp" id="cm-01">—</div>
+          <div class="cm-label cm-rowhead">Actual: Yes</div>
+          <div class="cm-cell cm-fn" id="cm-10">—</div>
+          <div class="cm-cell cm-tn" id="cm-11">—</div>
+        </div>
+        <div class="cm-legend">
+          <span class="cm-leg cm-leg--tp">True Negative</span>
+          <span class="cm-leg cm-leg--fp">False Positive</span>
+          <span class="cm-leg cm-leg--fn">False Negative</span>
+          <span class="cm-leg cm-leg--tn">True Positive</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CHART ROW 2 -->
+  <div class="chart-row">
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Job Distribution</h3>
+          <p class="chart-sub">Customer segments in training data</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <canvas id="jobChart" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Model Performance</h3>
+          <p class="chart-sub">Metrics radar overview</p>
+        </div>
+      </div>
+      <div class="chart-body">
+        <canvas id="radarChart" height="260"></canvas>
+      </div>
+    </div>
+    <div class="chart-card">
+      <div class="chart-header">
+        <div>
+          <h3 class="chart-title">Dataset Info</h3>
+          <p class="chart-sub">Training configuration</p>
+        </div>
+      </div>
+      <div class="chart-body info-grid" id="info-grid">
+        <div class="info-row"><span>Model Type</span><strong id="d-model">—</strong></div>
+        <div class="info-row"><span>Estimators</span><strong id="d-estimators">—</strong></div>
+        <div class="info-row"><span>Total Samples</span><strong id="d-total">—</strong></div>
+        <div class="info-row"><span>Train Samples</span><strong id="d-train">—</strong></div>
+        <div class="info-row"><span>Test Samples</span><strong id="d-test">—</strong></div>
+        <div class="info-row"><span>Features</span><strong id="d-features">—</strong></div>
+        <div class="info-row"><span>Target Classes</span><strong>2 (No / Yes)</strong></div>
+        <div class="info-row"><span>Algorithm</span><strong>Random Forest</strong></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}
